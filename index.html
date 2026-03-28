@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Markify Hub – Digital Growth Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080810;
+    --white: #F5F4F0;
+    --accent: #FF4D1C;
+    --accent2: #FFB800;
+    --muted: #9998A3;
+    --card: #111118;
+    --border: rgba(255,255,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.1; }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--white); text-decoration: none;
+    letter-spacing: -0.03em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* Dropdown */
+  .has-dropdown { position: relative; }
+  .has-dropdown > a::after { content: ' ▾'; font-size: 0.7rem; }
+  .dropdown {
+    display: none;
+    position: absolute; top: calc(100% + 16px); left: 50%;
+    transform: translateX(-50%);
+    background: #16161f;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    min-width: 580px;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.25rem;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+  }
+  .has-dropdown:hover .dropdown { display: grid; }
+  .dropdown-group { padding: 0.5rem; }
+  .dropdown-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .dropdown a {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 8px;
+    font-size: 0.85rem; color: var(--white) !important;
+    text-decoration: none; transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .dropdown a:hover { background: rgba(255,77,28,0.12); color: var(--accent) !important; }
+  .dropdown a .icon { font-size: 1rem; width: 20px; }
+
+  .nav-cta {
+    background: var(--accent); color: var(--white) !important;
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-weight: 600 !important; font-size: 0.88rem !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: #e03c0e; transform: scale(1.04) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 5vw; padding-top: 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(255,77,28,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,184,0,0.07) 0%, transparent 60%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,77,28,0.1); border: 1px solid rgba(255,77,28,0.3);
+    color: var(--accent); padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800; letter-spacing: -0.04em;
+    line-height: 0.95;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 .outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+  .hero h1 .accent-word { color: var(--accent); }
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.15rem; color: var(--muted); max-width: 520px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 1rem 2.2rem; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 1rem 2.2rem; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.25s;
+    border: 2px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--white); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: #0d0d15; padding: 1rem 0;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 1rem; white-space: nowrap;
+  }
+  .marquee-item::after { content: '✦'; color: var(--accent); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 8rem 5vw; position: relative; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em;
+    max-width: 700px;
+  }
+  .section-sub { color: var(--muted); max-width: 560px; margin-top: 1rem; font-size: 1.05rem; }
+
+  /* ─── SERVICES GRID ─── */
+  #services { background: #0a0a12; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px; margin-top: 4rem;
+    border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--card);
+    padding: 2.5rem; cursor: pointer;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+    text-decoration: none; display: block;
+    border: 1.5px solid transparent;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,77,28,0.07) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { background: #18181f; }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; border-radius: 14px;
+    background: rgba(255,77,28,0.1); border: 1px solid rgba(255,77,28,0.2);
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 0.6rem; color: var(--white);
+  }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .service-arrow {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    font-size: 1.2rem; color: var(--accent); opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translate(3px, -3px); }
+
+  /* ─── WHY US ─── */
+  #why { background: var(--black); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; margin-top: 4rem;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.5rem; border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--card); transition: border-color 0.3s;
+  }
+  .why-item:hover { border-color: rgba(255,77,28,0.3); }
+  .why-num {
+    font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800;
+    color: var(--accent); opacity: 0.4; min-width: 40px;
+  }
+  .why-text h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .why-text p { font-size: 0.87rem; color: var(--muted); }
+  .why-visual {
+    border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--card); padding: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .metric-card {
+    background: #1a1a24; border-radius: 14px; padding: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--border);
+  }
+  .metric-val { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; }
+  .metric-val.green { color: #4ade80; }
+  .metric-val.orange { color: var(--accent); }
+  .metric-val.yellow { color: var(--accent2); }
+  .metric-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+  .bar-wrap { background: #0d0d18; border-radius: 100px; height: 6px; flex: 1; margin-left: 2rem; }
+  .bar-fill { height: 100%; border-radius: 100px; }
+
+  /* ─── PROCESS ─── */
+  #process { background: #0a0a12; }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
+    margin-top: 4rem; position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 36px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    z-index: 0;
+  }
+  .step { text-align: center; position: relative; z-index: 1; }
+  .step-num {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    color: var(--accent); margin: 0 auto 1.5rem;
+  }
+  .step h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.83rem; color: var(--muted); }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--black);
+    text-align: center;
+  }
+  .cta-box {
+    background: linear-gradient(135deg, #1a0a05 0%, #0d0d18 50%, #050510 100%);
+    border: 1px solid rgba(255,77,28,0.2);
+    border-radius: 28px; padding: 6rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-box::before {
+    content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,77,28,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-box h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.03em; max-width: 700px; margin: 0 auto 1rem; }
+  .cta-box p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2.5rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060609; border-top: 1px solid var(--border);
+    padding: 4rem 5vw 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+  .footer-brand .logo { font-size: 1.6rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; max-width: 260px; }
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block; color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; margin-bottom: 0.6rem; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2.5rem; margin-top: 3rem; border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="logo">Markify<span>Hub</span></a>
+  <ul class="nav-links">
+    <li class="has-dropdown">
+      <a href="#">Services</a>
+      <div class="dropdown">
+        <div class="dropdown-group">
+          <div class="dropdown-group-title">Digital Marketing</div>
+          <a href="seo.html"><span class="icon">🔍</span> SEO Optimization</a>
+          <a href="google-ads.html"><span class="icon">📢</span> Google Ads (PPC)</a>
+          <a href="social-media.html"><span class="icon">📱</span> Social Media Marketing</a>
+          <a href="content-marketing.html"><span class="icon">✍️</span> Content Marketing</a>
+          <a href="email-marketing.html"><span class="icon">📧</span> Email Marketing</a>
+          <a href="influencer.html"><span class="icon">⭐</span> Influencer Marketing</a>
+        </div>
+        <div class="dropdown-group">
+          <div class="dropdown-group-title">Ecommerce</div>
+          <a href="shopify.html"><span class="icon">🛍️</span> Shopify Store Setup</a>
+          <a href="amazon.html"><span class="icon">📦</span> Amazon FBA & Listing</a>
+          <a href="product-photography.html"><span class="icon">📸</span> Product Photography</a>
+          <a href="ecom-ads.html"><span class="icon">🎯</span> Ecom Paid Ads</a>
+          <a href="dropshipping.html"><span class="icon">🚚</span> Dropshipping Setup</a>
+          <a href="daraz.html"><span class="icon">🛒</span> Daraz / Local Platforms</a>
+        </div>
+        <div class="dropdown-group">
+          <div class="dropdown-group-title">Online Services</div>
+          <a href="web-design.html"><span class="icon">🌐</span> Website Design</a>
+          <a href="graphic-design.html"><span class="icon">🎨</span> Graphic Design</a>
+          <a href="video-editing.html"><span class="icon">🎬</span> Video Editing & Reels</a>
+          <a href="app-dev.html"><span class="icon">📲</span> App Development</a>
+          <a href="branding.html"><span class="icon">💼</span> Brand Identity</a>
+          <a href="chatbot.html"><span class="icon">🤖</span> AI Chatbot Setup</a>
+        </div>
+      </div>
+    </li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">🚀 Pakistan's Premier Digital Growth Agency</div>
+  <h1>
+    We <span class="accent-word">Scale</span><br>
+    Brands <span class="outline">Online.</span>
+  </h1>
+  <p class="hero-sub">Markify Hub transforms your business with cutting-edge digital marketing, ecommerce solutions, and online services designed for real growth.</p>
+  <div class="hero-actions">
+    <a href="#services" class="btn-primary">Explore Services</a>
+    <a href="#contact" class="btn-outline">Free Consultation →</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div>
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div>
+      <div class="stat-num">12<span>x</span></div>
+      <div class="stat-label">Average ROI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">SEO Optimization</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">Shopify Stores</span>
+    <span class="marquee-item">Amazon FBA</span>
+    <span class="marquee-item">Social Media Marketing</span>
+    <span class="marquee-item">Content Marketing</span>
+    <span class="marquee-item">Email Marketing</span>
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item">Video Editing</span>
+    <span class="marquee-item">Graphic Design</span>
+    <span class="marquee-item">Dropshipping</span>
+    <span class="marquee-item">AI Chatbots</span>
+    <span class="marquee-item">SEO Optimization</span>
+    <span class="marquee-item">Google Ads</span>
+    <span class="marquee-item">Shopify Stores</span>
+    <span class="marquee-item">Amazon FBA</span>
+    <span class="marquee-item">Social Media Marketing</span>
+    <span class="marquee-item">Content Marketing</span>
+    <span class="marquee-item">Email Marketing</span>
+    <span class="marquee-item">Brand Identity</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item">Video Editing</span>
+    <span class="marquee-item">Graphic Design</span>
+    <span class="marquee-item">Dropshipping</span>
+    <span class="marquee-item">AI Chatbots</span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">All-in-One Digital Services</h2>
+  <p class="section-sub">From SEO to Shopify stores — everything your business needs to dominate online.</p>
+
+  <div class="services-grid reveal">
+    <!-- Digital Marketing -->
+    <a href="seo.html" class="service-card">
+      <div class="service-icon">🔍</div>
+      <div class="service-title">SEO Optimization</div>
+      <div class="service-desc">Rank higher on Google, drive organic traffic, and dominate your niche with proven SEO strategies.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="google-ads.html" class="service-card">
+      <div class="service-icon">📢</div>
+      <div class="service-title">Google Ads (PPC)</div>
+      <div class="service-desc">Get instant visibility with laser-targeted Google Ads campaigns that maximize your ROI.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="social-media.html" class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Social Media Marketing</div>
+      <div class="service-desc">Build brand authority and grow your audience on Facebook, Instagram, TikTok & more.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="content-marketing.html" class="service-card">
+      <div class="service-icon">✍️</div>
+      <div class="service-title">Content Marketing</div>
+      <div class="service-desc">Engage, inform, and convert with high-quality blogs, articles, and brand storytelling.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="email-marketing.html" class="service-card">
+      <div class="service-icon">📧</div>
+      <div class="service-title">Email Marketing</div>
+      <div class="service-desc">Nurture leads and boost sales with automated, personalized email campaigns.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="influencer.html" class="service-card">
+      <div class="service-icon">⭐</div>
+      <div class="service-title">Influencer Marketing</div>
+      <div class="service-desc">Connect with the right influencers to amplify your brand reach authentically.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <!-- Ecommerce -->
+    <a href="shopify.html" class="service-card">
+      <div class="service-icon">🛍️</div>
+      <div class="service-title">Shopify Store Setup</div>
+      <div class="service-desc">Launch a stunning, conversion-optimized Shopify store ready to sell worldwide.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="amazon.html" class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-title">Amazon FBA & Listing</div>
+      <div class="service-desc">Optimize your Amazon presence with winning product listings and FBA strategy.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="ecom-ads.html" class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-title">Ecommerce Paid Ads</div>
+      <div class="service-desc">Drive qualified buyers with Facebook, Instagram, and TikTok shop ads.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="dropshipping.html" class="service-card">
+      <div class="service-icon">🚚</div>
+      <div class="service-title">Dropshipping Setup</div>
+      <div class="service-desc">Start your dropshipping business with a ready-to-scale store and supplier network.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="daraz.html" class="service-card">
+      <div class="service-icon">🛒</div>
+      <div class="service-title">Daraz & Local Platforms</div>
+      <div class="service-desc">List, optimize, and manage your store on Daraz and other local marketplaces.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="product-photography.html" class="service-card">
+      <div class="service-icon">📸</div>
+      <div class="service-title">Product Photography</div>
+      <div class="service-desc">Professional product photos and videos that make your listings stand out.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <!-- Online Services -->
+    <a href="web-design.html" class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Website Design & Dev</div>
+      <div class="service-desc">Fast, beautiful websites built to convert visitors into loyal customers.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="graphic-design.html" class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Graphic Design</div>
+      <div class="service-desc">Eye-catching visuals, logos, banners, and brand assets that leave an impression.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="video-editing.html" class="service-card">
+      <div class="service-icon">🎬</div>
+      <div class="service-title">Video Editing & Reels</div>
+      <div class="service-desc">Scroll-stopping reels, YouTube content, and brand videos that build your audience.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="branding.html" class="service-card">
+      <div class="service-icon">💼</div>
+      <div class="service-title">Brand Identity</div>
+      <div class="service-desc">Full brand kits including logo, colors, typography, and brand guidelines.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="app-dev.html" class="service-card">
+      <div class="service-icon">📲</div>
+      <div class="service-title">App Development</div>
+      <div class="service-desc">Custom mobile apps for iOS and Android to take your business to the next level.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+    <a href="chatbot.html" class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">AI Chatbot Setup</div>
+      <div class="service-desc">Automate customer support and lead generation with smart AI chatbots.</div>
+      <div class="service-arrow">↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- ─── WHY US ─── -->
+<section id="why">
+  <div class="section-label">Why Markify Hub</div>
+  <h2 class="section-title">Results-Driven. Data-Obsessed.</h2>
+  <div class="why-grid">
+    <div class="why-list reveal">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-text">
+          <h4>Proven Track Record</h4>
+          <p>500+ successful projects across Pakistan, GCC, UK, and the US. Real results, not promises.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-text">
+          <h4>Full-Service Under One Roof</h4>
+          <p>From brand identity to paid ads to ecommerce — we handle everything so you don't need 5 agencies.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-text">
+          <h4>Transparent Reporting</h4>
+          <p>Weekly reports and live dashboards so you always know exactly where your money is going.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-text">
+          <h4>Dedicated Account Manager</h4>
+          <p>One point of contact, available on WhatsApp — no tickets, no delays, just fast communication.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="metric-card">
+        <div>
+          <div class="metric-val green">↑ 340%</div>
+          <div class="metric-label">Organic Traffic Growth</div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:85%;background:#4ade80"></div></div>
+      </div>
+      <div class="metric-card">
+        <div>
+          <div class="metric-val orange">12x ROAS</div>
+          <div class="metric-label">Google Ads Return</div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:92%;background:var(--accent)"></div></div>
+      </div>
+      <div class="metric-card">
+        <div>
+          <div class="metric-val yellow">PKR 80M+</div>
+          <div class="metric-label">Client Revenue Generated</div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:78%;background:var(--accent2)"></div></div>
+      </div>
+      <div class="metric-card">
+        <div>
+          <div class="metric-val green">98%</div>
+          <div class="metric-label">Client Retention Rate</div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:98%;background:#4ade80"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section id="process">
+  <div class="section-label">How We Work</div>
+  <h2 class="section-title">Simple 4-Step Process</h2>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Discovery Call</h4>
+      <p>We learn about your business, goals, and challenges in a free 30-minute strategy session.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Custom Strategy</h4>
+      <p>Our team builds a tailored roadmap with clear KPIs, timelines, and deliverables.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Execution</h4>
+      <p>We execute with precision — campaigns go live, stores get built, content gets published.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Optimize & Scale</h4>
+      <p>We analyze data weekly, refine what works, and scale your results month over month.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-box reveal">
+    <h2>Ready to Grow Your Business Online?</h2>
+    <p>Book a free consultation and let's build your digital empire together.</p>
+    <a href="https://wa.me/923001234567" class="btn-primary">Chat on WhatsApp →</a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Markify<span style="color:var(--accent)">Hub</span></a>
+      <p>Pakistan's full-service digital agency. We grow brands online — from Rawalpindi to the world.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Digital Marketing</h5>
+      <a href="seo.html">SEO Optimization</a>
+      <a href="google-ads.html">Google Ads</a>
+      <a href="social-media.html">Social Media</a>
+      <a href="content-marketing.html">Content Marketing</a>
+      <a href="email-marketing.html">Email Marketing</a>
+    </div>
+    <div class="footer-col">
+      <h5>Ecommerce</h5>
+      <a href="shopify.html">Shopify Setup</a>
+      <a href="amazon.html">Amazon FBA</a>
+      <a href="dropshipping.html">Dropshipping</a>
+      <a href="ecom-ads.html">Ecom Ads</a>
+      <a href="daraz.html">Daraz Store</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="https://wa.me/923001234567">📱 WhatsApp Us</a>
+      <a href="mailto:hello@markifyhub.com">📧 hello@markifyhub.com</a>
+      <a href="#">📍 Rawalpindi, Pakistan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Markify Hub. All rights reserved.</span>
+    <span>Built with ❤️ in Pakistan</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
